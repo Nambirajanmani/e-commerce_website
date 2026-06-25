@@ -1,0 +1,122 @@
+/* Responsive Layout Adjustments */
+
+/* Small Devices (tablets & mobiles, under 1024px) */
+@media (max-width: 1024px) {
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--bg-color);
+        border-bottom: 1px solid var(--border-color);
+        padding: 20px;
+        gap: 15px !important;
+        box-shadow: var(--shadow-lg);
+    }
+    
+    .nav-menu.active {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+    }
+    
+    .hamburger {
+        display: flex !important;
+    }
+    
+    .search-bar {
+        display: none !important; /* Managed inside the drawer or main container on mobile */
+    }
+    
+    .nav-container {
+        padding: 1rem 20px !important;
+    }
+}
+
+/* Tablet Portrait and Below (max-width: 768px) */
+@media (max-width: 768px) {
+    .content-wrapper {
+        margin-top: 70px;
+    }
+
+    .hero {
+        height: 400px !important;
+    }
+
+    .slide-content h1 {
+        font-size: 2.2rem !important;
+    }
+
+    .slide-content p {
+        font-size: 1rem !important;
+    }
+
+    .login-options-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+    }
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100% !important;
+        height: auto !important;
+        position: relative !important;
+        top: 0 !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 16px !important;
+    }
+
+    .modal-content {
+        width: 95% !important;
+        padding: 20px !important;
+    }
+}
+
+/* Mobile Devices (max-width: 480px) */
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    .nav-right {
+        gap: 10px !important;
+    }
+    
+    .btn-login span {
+        display: none;
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .newsletter-form {
+        flex-direction: column;
+    }
+}
+
+/* Accessibility settings for users preferring reduced animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

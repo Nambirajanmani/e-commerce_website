@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - ShopVerse</title>
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/auth.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/forms.css">
+    <link rel="stylesheet" href="../../css/components/modals.css">
+    <link rel="stylesheet" href="../../css/components/alerts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Injection Element -->
+    <header></header>
+
+    <!-- Main Content Shell -->
+    <main class="content-wrapper auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="role-badge-tag" style="background-color: rgba(99, 102, 241, 0.08); color: var(--primary-color);">Admin Dashboard Login</span>
+                <h2>Systems Control</h2>
+                <p>Access master system registries and configuration sheets.</p>
+            </div>
+
+            <!-- Warning messages alerts -->
+            <div id="authAlert" class="alert alert-danger animate-fade" style="display: none; padding: 12px; margin-bottom: 20px;">
+                <i class="fas fa-exclamation-circle alert-icon"></i>
+                <div class="alert-body">
+                    <p id="authAlertMsg" style="font-size: 0.85rem;"></p>
+                </div>
+            </div>
+
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Admin ID / Email</label>
+                    <input type="text" id="loginEmail" class="form-control" placeholder="admin@shopverse.com" required value="admin">
+                </div>
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                        <label class="form-label" style="margin-bottom: 0;" for="loginPassword">Password</label>
+                        <a href="#" style="font-size: 0.8rem; color: var(--primary-color); text-decoration: none; font-weight: 500;">Token?</a>
+                    </div>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required value="admin123">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full btn-lg" id="loginSubmitBtn">
+                    Verify Credentials
+                </button>
+            </form>
+            
+            <div class="auth-footer-text" style="margin-top: 24px; font-size: 0.8rem; border-top:1px solid var(--border-color); padding-top: 15px;">
+                Back to <a href="../../index.html">Main Store</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Options Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h3>Select Authentication Portal</h3>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 15px;" class="login-options-grid">
+                <div class="category-card" onclick="redirectToLogin('user')" style="padding: 30px 15px;">
+                    <i class="fas fa-user" style="font-size: 2.5rem;"></i>
+                    <h4 style="margin-top: 10px;">User Login</h4>
+                </div>
+                <div class="category-card" onclick="redirectToLogin('vendor')" style="padding: 30px 15px;">
+                    <i class="fas fa-store-alt" style="font-size: 2.5rem;"></i>
+                    <h4 style="margin-top: 10px;">Vendor Login</h4>
+                </div>
+                <div class="category-card" onclick="redirectToLogin('admin')" style="padding: 30px 15px;">
+                    <i class="fas fa-user-shield" style="font-size: 2.5rem;"></i>
+                    <h4 style="margin-top: 10px;">Admin Login</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Injection Element -->
+    <footer></footer>
+
+    <!-- Shared Configurations and Libraries -->
+    <script src="../../js/config/api-config.js"></script>
+    <script src="../../js/config/app-config.js"></script>
+    <script src="../../js/utils/constants.js"></script>
+    <script src="../../js/utils/helpers.js"></script>
+    <script src="../../js/utils/storage.js"></script>
+    
+    <!-- Shared Services -->
+    <script src="../../js/services/api.js"></script>
+    <script src="../../js/services/auth-service.js"></script>
+    <script src="../../js/services/product-service.js"></script>
+    <script src="../../js/services/cart-service.js"></script>
+    <script src="../../js/services/order-service.js"></script>
+
+    <!-- Component Renderers -->
+    <script src="../../js/components/toast.js"></script>
+    <script src="../../js/components/header.js"></script>
+    <script src="../../js/components/footer.js"></script>
+
+    <!-- Page Controller -->
+    <script src="../../js/auth/login.js"></script>
+
+    <script>
+        // Modal helpers
+        function showLoginOptions() {
+            document.getElementById('loginModal').classList.add('show');
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('show');
+        }
+        function redirectToLogin(role) {
+            closeLoginModal();
+            window.location.href = `${role}-login.html`;
+        }
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('loginModal');
+            if (e.target === modal) {
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>

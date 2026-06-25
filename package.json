@@ -1,0 +1,12 @@
+{
+  "name": "shopverse-frontend",
+  "version": "1.0.0",
+  "description": "ShopVerse E-Commerce Frontend",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

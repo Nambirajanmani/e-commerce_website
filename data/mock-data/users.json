@@ -1,0 +1,42 @@
+[
+    {
+        "id": "u_admin",
+        "username": "admin",
+        "email": "admin@shopverse.com",
+        "password": "admin123",
+        "role": "admin",
+        "name": "Super Admin",
+        "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&h=150&q=80"
+    },
+    {
+        "id": "u_vendor1",
+        "username": "vendor1",
+        "email": "vendor1@shopverse.com",
+        "password": "vendor123",
+        "role": "vendor",
+        "name": "Alex Mercer",
+        "storeName": "Vortex Tech & Threads",
+        "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&h=150&q=80",
+        "status": "active"
+    },
+    {
+        "id": "u_vendor2",
+        "username": "vendor2",
+        "email": "vendor2@shopverse.com",
+        "password": "vendor123",
+        "role": "vendor",
+        "name": "Sofia Rossi",
+        "storeName": "Acoustix & Zenith Comforts",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80",
+        "status": "active"
+    },
+    {
+        "id": "u_user1",
+        "username": "user1",
+        "email": "user1@shopverse.com",
+        "password": "user123",
+        "role": "user",
+        "name": "John Doe",
+        "avatar": "https://images.unsplash.com/photo-1599566150163-29194dcaad36?auto=format&fit=crop&w=150&h=150&q=80"
+    }
+]

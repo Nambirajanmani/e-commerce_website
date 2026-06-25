@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ShopVerse</title>
+    <!-- Core Styles -->
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="../../css/responsive.css">
+    <!-- Component Styles -->
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/components/sidebar.css">
+    <link rel="stylesheet" href="../../css/components/cards.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/tables.css">
+    <link rel="stylesheet" href="../../css/components/modals.css">
+    <link rel="stylesheet" href="../../css/components/charts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .admin-section { display: none; animation: fadeIn 0.3s ease-in-out; }
+        .admin-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .grid { display: grid; gap: 1.5rem; }
+        .grid.cards { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        .search-bar { margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        .modal.show { display: flex; }
+    </style>
+</head>
+<body>
+    <header></header>
+    <div class="dashboard-layout">
+        <aside class="sidebar"></aside>
+        <main class="main-content">
+            <section class="admin-dashboard-header animate-fade">
+                <h1 style="font-size:1.8rem;">Admin Dashboard</h1>
+                <p style="color:var(--text-muted);">Overview of platform metrics and management tools.</p>
+            </section>
+            <div id="admin-content">
+                <!-- Dashboard Overview Section -->
+                <section id="dashboardSection" class="admin-section active">
+                    <div class="grid cards" style="margin-top:2rem;">
+                        <div class="card" id="totalVendorsCard"><h3>Total Vendors</h3><p id="totalVendorsCount">0</p></div>
+                        <div class="card" id="totalProductsCard"><h3>Total Products</h3><p id="totalProductsCount">0</p></div>
+                        <div class="card" id="totalUsersCard"><h3>Total Users</h3><p id="totalUsersCount">0</p></div>
+                        <div class="card" id="totalOrdersCard"><h3>Total Orders</h3><p id="totalOrdersCount">0</p></div>
+                        <div class="card" id="revenueCard"><h3>Platform Revenue</h3><p id="platformRevenue">$0.00</p></div>
+                    </div>
+                    <div class="grid cards" style="margin-top:2rem;">
+                        <div class="card"><h4>Today's Sales</h4><p id="todaySales">$0.00</p></div>
+                        <div class="card"><h4>This Week</h4><p id="weekSales">$0.00</p></div>
+                        <div class="card"><h4>This Month</h4><p id="monthSales">$0.00</p></div>
+                    </div>
+                    <section class="admin-chart" style="margin-top:2rem;">
+                        <h3>Monthly Sales</h3>
+                        <canvas id="monthlySalesChart" height="120"></canvas>
+                    </section>
+                    <section class="admin-table" style="margin-top:2rem;">
+                        <h3>Recent Orders</h3>
+                        <div class="table-responsive">
+                            <table class="table" id="recentOrdersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody><!-- Filled by JS --></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+                <!-- Vendors Section -->
+                <section id="vendorsSection" class="admin-section">
+                    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;">
+                        <h2>Vendors</h2>
+                        <button class="btn btn-primary" id="addVendorBtn"><i class="fas fa-plus"></i> Add Vendor</button>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="vendorSearch" class="form-control" placeholder="Search vendors..." />
+                        <select id="vendorStatusFilter" class="form-control">
+                            <option value="all">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="vendorsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Store Name</th>
+                                    <th>Owner</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody><!-- Filled by JS --></tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Products Section -->
+                <section id="productsSection" class="admin-section">
+                    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;">
+                        <h2>Products</h2>
+                        <button class="btn btn-primary" id="addProductBtn"><i class="fas fa-plus"></i> Add Product</button>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="productSearch" class="form-control" placeholder="Search products..." />
+                        <select id="categoryFilter" class="form-control">
+                            <option value="all">All Categories</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="home">Home & Living</option>
+                            <option value="books">Books</option>
+                            <option value="beauty">Health & Beauty</option>
+                            <option value="sports">Sports</option>
+                        </select>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody><!-- Filled by JS --></tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Users Section -->
+                <section id="usersSection" class="admin-section">
+                    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;">
+                        <h2>Users</h2>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="userSearch" class="form-control" placeholder="Search users..." />
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody><!-- Filled by JS --></tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Orders Section -->
+                <section id="ordersSection" class="admin-section">
+                    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;">
+                        <h2>Orders</h2>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="orderSearch" class="form-control" placeholder="Search orders..." />
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Products</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody><!-- Filled by JS --></tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Payments Section -->
+                <section id="paymentsSection" class="admin-section">
+                    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;">
+                        <h2>Payments</h2>
+                    </div>
+                    <div class="grid cards" style="margin-top:1rem;">
+                        <div class="card"><h4>Total Payments Received</h4><p id="totalPayments">$0.00</p></div>
+                        <div class="card"><h4>Vendor Payouts</h4><p id="vendorPayouts">$0.00</p></div>
+                    </div>
+                    <div class="table-responsive" style="margin-top:1rem;">
+                        <table class="table" id="paymentsTable">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Vendor</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody><!-- Filled by JS --></tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Reports Section -->
+                <section id="reportsSection" class="admin-section">
+                    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center;margin-top:2rem;">
+                        <h2>Reports</h2>
+                        <button class="btn btn-secondary" id="downloadReportBtn"><i class="fas fa-download"></i> Download Report</button>
+                    </div>
+                    <div class="grid cards" style="margin-top:1rem;">
+                        <div class="card"><h4>Sales Report</h4><p id="salesReportInfo">Ready</p></div>
+                        <div class="card"><h4>Product Report</h4><p id="productReportInfo">Ready</p></div>
+                        <div class="card"><h4>Vendor Report</h4><p id="vendorReportInfo">Ready</p></div>
+                        <div class="card"><h4>User Report</h4><p id="userReportInfo">Ready</p></div>
+                        <div class="card"><h4>Revenue Analytics</h4><p id="revenueAnalyticsInfo">Ready</p></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <footer></footer>
+    <!-- Modals -->
+    <div id="vendorModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeVendorModal"><i class="fas fa-times"></i></span>
+            <h3 id="vendorModalTitle">Add Vendor</h3>
+            <form id="vendorForm">
+                <input type="hidden" id="vendorId" />
+                <div class="form-group"><label>Name</label><input type="text" id="vendorName" class="form-control" required /></div>
+                <div class="form-group"><label>Store Name</label><input type="text" id="vendorStore" class="form-control" required /></div>
+                <div class="form-group"><label>Email</label><input type="email" id="vendorEmail" class="form-control" required /></div>
+                <div class="form-group"><label>Status</label><select id="vendorStatus" class="form-control"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+                <button type="submit" class="btn btn-primary" id="saveVendorBtn">Save</button>
+            </form>
+        </div>
+    </div>
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="closeProductModal"><i class="fas fa-times"></i></span>
+            <h3 id="productModalTitle">Add Product</h3>
+            <form id="productForm">
+                <input type="hidden" id="productId" />
+                <div class="form-group"><label>Name</label><input type="text" id="productName" class="form-control" required /></div>
+                <div class="form-group"><label>Category</label><select id="productCategory" class="form-control" required><option value="fashion">Fashion</option><option value="electronics">Electronics</option><option value="home">Home & Living</option><option value="books">Books</option><option value="beauty">Health & Beauty</option><option value="sports">Sports</option></select></div>
+                <div class="form-group"><label>Price ($)</label><input type="number" id="productPrice" class="form-control" step="0.01" required /></div>
+                <div class="form-group"><label>Stock</label><input type="number" id="productStock" class="form-control" required /></div>
+                <div class="form-group"><label>Image URL</label><input type="text" id="productImage" class="form-control" /></div>
+                <div class="form-group"><label>Description</label><textarea id="productDesc" class="form-control" rows="3" required></textarea></div>
+                <button type="submit" class="btn btn-primary" id="saveProductBtn">Save</button>
+            </form>
+        </div>
+    </div>
+    <!-- Shared Scripts -->
+    <script src="../../js/config/api-config.js"></script>
+    <script src="../../js/config/app-config.js"></script>
+    <script src="../../js/utils/constants.js"></script>
+    <script src="../../js/utils/helpers.js"></script>
+    <script src="../../js/utils/storage.js"></script>
+    <script src="../../js/services/api.js"></script>
+    <script src="../../js/services/auth-service.js"></script>
+    <script src="../../js/services/user-service.js"></script>
+    <script src="../../js/services/vendor-service.js"></script>
+    <script src="../../js/services/product-service.js"></script>
+    <script src="../../js/services/order-service.js"></script>
+    <script src="../../js/services/payment-service.js"></script>
+    <script src="../../js/components/header.js"></script>
+    <script src="../../js/components/sidebar.js"></script>
+    <script src="../../js/components/footer.js"></script>
+    <script src="../../js/admin/admin-dashboard.js"></script>
+</body>
+</html>

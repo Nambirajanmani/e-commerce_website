@@ -1,0 +1,35 @@
+[
+    {
+        "id": "vendor1",
+        "userId": "u_vendor1",
+        "storeName": "Vortex Tech & Threads",
+        "description": "Premium clothing and top-tier electronics devices.",
+        "status": "Approved",
+        "joinDate": "2026-01-10T12:00:00Z",
+        "email": "vendor1@shopverse.com",
+        "phone": "+1-555-0199",
+        "revenue": 14500.00
+    },
+    {
+        "id": "vendor2",
+        "userId": "u_vendor2",
+        "storeName": "Acoustix & Zenith Comforts",
+        "description": "Ergonomic furniture and active noise cancelling audio gear.",
+        "status": "Approved",
+        "joinDate": "2026-02-15T09:30:00Z",
+        "email": "vendor2@shopverse.com",
+        "phone": "+1-555-0188",
+        "revenue": 9230.50
+    },
+    {
+        "id": "vendor3",
+        "userId": "u_vendor3",
+        "storeName": "Apex Sports Lab",
+        "description": "Advanced athletic gear and sports performance utilities.",
+        "status": "Pending",
+        "joinDate": "2026-06-20T16:45:00Z",
+        "email": "vendor3@shopverse.com",
+        "phone": "+1-555-0177",
+        "revenue": 0.00
+    }
+]

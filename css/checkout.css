@@ -1,0 +1,128 @@
+/* Checkout Layout Styles */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+    margin-bottom: 60px;
+}
+
+/* Shipping and Billing Card */
+.checkout-form-container {
+    background-color: var(--card-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 30px;
+}
+
+.checkout-section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkout-section-title i {
+    color: var(--primary-color);
+}
+
+/* Custom payment choice cards */
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.payment-method-card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.payment-method-card input[type="radio"] {
+    display: none;
+}
+
+.payment-method-card i {
+    font-size: 1.8rem;
+    color: var(--text-muted);
+    transition: var(--transition-fast);
+}
+
+.payment-method-card span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.payment-method-card:hover {
+    border-color: var(--primary-color);
+}
+
+/* Active Payment Card styling */
+.payment-method-card.active {
+    border-color: var(--primary-color);
+    background-color: rgba(99, 102, 241, 0.04);
+}
+
+.payment-method-card.active i,
+.payment-method-card.active span {
+    color: var(--primary-color);
+}
+
+/* Right summary column items preview */
+.checkout-summary-container {
+    background-color: var(--card-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: 30px;
+    height: fit-content;
+    position: sticky;
+    top: 104px;
+}
+
+.checkout-item-preview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.checkout-item-name {
+    font-weight: 600;
+    color: var(--text-color);
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+/* Responsive adjustment */
+@media (max-width: 900px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+    .checkout-summary-container {
+        position: relative;
+        top: 0;
+    }
+}

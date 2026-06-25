@@ -1,0 +1,8 @@
+[
+    { "id": "fashion", "name": "Fashion", "icon": "fas fa-tshirt" },
+    { "id": "electronics", "name": "Electronics", "icon": "fas fa-laptop" },
+    { "id": "home", "name": "Home & Living", "icon": "fas fa-home" },
+    { "id": "books", "name": "Books", "icon": "fas fa-book" },
+    { "id": "beauty", "name": "Health & Beauty", "icon": "fas fa-heart" },
+    { "id": "sports", "name": "Sports", "icon": "fas fa-futbol" }
+]
